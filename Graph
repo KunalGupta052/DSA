@@ -85,3 +85,98 @@ int main(){
         {0,0,0,1},
         {0,0,0,0},
 }
+
+
+
+// Kruskal's algorithm
+#include<bits/stdc++.h>
+using namespace std;
+
+class Edge{
+ public:
+ int u, v, wt;
+};
+
+int Parent[100];
+int rankArr[100];
+
+int comparator(Edge a, Edge b){
+ return a.wt < b.wt;
+}
+
+int findParent(int x){
+ if(Parent[x] == x){
+ return x;
+ }
+ return Parent[x] = findParent(Parent[x]);
+}
+
+void unite(int u, int v){
+u = findParent(u);
+v = findParent(v);
+
+ //if both vertices belong to the same set;
+ if(u == v){
+ return;
+ }
+ if(rankArr[u] < rankArr[v]){
+ Parent[u] = v;
+ }else if(rankArr[v] < rankArr[u]){
+ Parent[v] = u;
+ }else{
+ Parent[u] = v;
+ rankArr[v]++;
+ }
+}
+
+int main(){
+
+ int V, E;
+ cin>>V>>E;
+
+ // if(V < 0 || V > 100 || E < 0){
+ // cout<<"Invalid Input";
+ // return 0;
+ // }
+
+ vector<Edge> edges;
+
+ for(int i=0; i<E; i++){
+ Edge e;
+ cin>>e.u>>e.v>>e.wt;
+ edges.push_back(e);
+ }
+
+ //initialize DSU
+ for(int i=0; i<V; i++){
+ Parent[i] = i;
+ rankArr[i] = 0;
+ }
+
+ //Sort edges by weight
+ sort(edges.begin(), edges.end(), comparator);
+
+ int cost = 0;
+ int countE = 0;
+
+ // for(int x: vec)
+ for(Edge e: edges){
+ if(findParent(e.u) != findParent(e.v)){
+ cout<<e.u<<" - "<<e.v<<": "<<e.wt<<endl;
+ cost += e.wt;
+ unite(e.u, e.v);
+ countE++;
+ if(countE == V-1){
+ break;
+ }
+ }
+ }
+
+ if(countE != V-1){
+ cout<<"graph is disconnected";
+ }else{
+ cout<<"mst: "<<cost;
+ }
+
+ return 0;
+}
