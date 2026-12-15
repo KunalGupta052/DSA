@@ -1,0 +1,43 @@
+//set and clear ith bit
+// #include<bits/stdc++.h>
+// using namespace std;
+
+// int main(){
+
+//  int n;
+//  cin>>n;
+//  int i;
+//  cin>>i;
+ 
+
+//  if(n&~(1<<i)){
+//  cout<<"set bit ";
+//  }else{
+//  cout<<"Not a set bit";
+//  }
+
+//  return 0;
+// }
+
+
+// Toggle ith position
+#include<bits/stdc++.h>
+using namespace std;
+
+int main(){
+
+ int n;
+ cin>>n;
+ int i;
+ cin>>i;
+ int m;
+
+ if(n^(1<<i)){
+    m =n^(1<<i);
+    cout<<m;
+ }
+
+ return 0;
+}
+
+
